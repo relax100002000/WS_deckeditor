@@ -32,18 +32,24 @@ const manualPath = path.join(__dirname, 'zh_manual.json');
 if (fs.existsSync(manualPath)) Object.assign(zh, JSON.parse(fs.readFileSync(manualPath, 'utf8')));
 const zhOf = (c) => zh[c.card_number] || {};
 
-const KIND = { '2': 'キャラ', '3': 'イベント', '4': 'クライマックス' };
+const KIND = { '1': 'キャラ', '2': 'キャラ', '3': 'イベント', '4': 'クライマックス' };
 const COLOR = { 'yellow.gif': '黄', 'green.gif': '緑', 'red.gif': '赤', 'blue.gif': '青', 'purple.gif': '紫' };
 const icons = (s) => [...String(s || '').matchAll(/\[\[([^\]]+)\.gif\]\]/g)].map((m) => m[1]);
 const dash = (s) => (s === '-' || s == null ? '' : String(s));
 const numKey = (n) => n.replace(/\d+/g, (d) => d.padStart(4, '0'));
 
+// 官網文字的 HTML：<br> 的各種寫法統一成 <br>，去掉 <font>／<s>，還原符號 (網頁只認得 <br>)
+const ENT = { hearts: '♥', clubs: '♣', spades: '♠', diams: '♦' };
+const cleanText = (t) => t
+	.replace(/<\/?br\s*\/?>/gi, '<br>').replace(/<\/?(font|s)\b[^>]*>/gi, '')
+	.replace(/&#(\d+);/g, (m, n) => String.fromCodePoint(+n)).replace(/&(\w+);/g, (m, n) => ENT[n] || m);
+
 function row(c) {
 	const col = (String(c.color).match(/\[\[([^\]]+)\]\]/) || [])[1];
 	return [
 		c.card_number,                               // ID
-		c.card_name,                                 // NAME
-		c.card_name_kana || '',                      // KANA
+		cleanText(c.card_name),                            // NAME
+		cleanText(c.card_name_kana || ''),                      // KANA
 		KIND[c.card_kind] || c.card_kind,            // KIND
 		COLOR[col] || dash(c.color),                 // COLOR
 		dash(c.level),                               // LEVEL
@@ -55,7 +61,7 @@ function row(c) {
 		c.rare,                                      // RARE
 		c.title_number,                              // TITLE
 		String(c.expansion),                         // PRODUCT (expansion id → EXPANSIONS)
-		dash(c.text),                                // TEXT
+		cleanText(dash(c.text)),                           // TEXT
 		'',                                          // FLAVOR (不收錄)
 		c.picture,                                   // SRC (IMG_BASE + picture)
 		(zhOf(c).e || '').replace(/\r?\n/g, '<br>'),  // TW_TEXT
@@ -64,7 +70,16 @@ function row(c) {
 }
 
 // タイトル → 檔名 (第一個作品番號)
-const fileOf = (t) => 't_' + t.codes[0].replace(/[^A-Za-z0-9]/g, '');
+// 檔名已被前面的タイトル用掉時 (例: Disney100 與 Disney 都是 Dds 開頭)，接上最後一個作品番號 (t_Dds_MRd)
+const usedFiles = new Set();
+const fileOf = (t) => {
+	const f = (c) => c.replace(/[^A-Za-z0-9]/g, '');
+	let name = 't_' + f(t.codes[0]);
+	if (usedFiles.has(name.toLowerCase())) name += '_' + f(t.codes[t.codes.length - 1]);
+	if (usedFiles.has(name.toLowerCase())) throw new Error('檔名重複: ' + name);
+	usedFiles.add(name.toLowerCase());
+	return name;
+};
 
 fs.mkdirSync(path.join(ROOT, 'data'), { recursive: true });
 const today = new Date().toISOString().slice(0, 10);

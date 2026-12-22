@@ -49,7 +49,7 @@ const TRIGGER_TW = {
 	"soul": "魂", "choice": "選擇", "salvage": "回收", "bounce": "彈回",
 	"draw": "抽牌", "treasure": "寶藏", "gate": "門", "standby": "待機",
 	"stock": "能量", "shot": "射擊", "discovery": "發現", "chance": "機會",
-	"focus": "專注", "recovery": "回復"
+	"focus": "專注", "recovery": "回復", "bushi": "武士道"
 };
 // 商品名中文：只換分類字樣
 function productTw(name)
@@ -608,6 +608,12 @@ function checkall()
 function uncheckall()
 {
 	$("input[type=checkbox]").prop("checked", false);
+	$("#textsearch").val("");
+	// 篩選用的下拉選單回到預設 (第一個選項)；牌組清單・排序・語言不動
+	var series = $("#selectSeries").val();
+	$("select[id^=select]").not("#selectDeck, #selectSort, #selectLang").each(function() { this.selectedIndex = 0; });
+	// タイトル有變時，重建作品清單並讀取對應資料
+	if($("#selectSeries").val() != series) onSeriesChange();
 }
 
 function clickSpan(x)
@@ -1432,9 +1438,9 @@ function showVersion()
 	str += "Weiß Schwarz Deck Builder\n";
 	str += "(based on WIXOSS_deckeditor by ZZZ)\n";
 	str += "\n";
-	str += "20261124 v1.00\n";
-	str += "1.First release.\n";
-	str += "2.收錄 " + SERIES_LIST.map(function(s) { return s[0]; }).join("、") + "\n   (每個タイトル一個資料檔，選擇時才載入)\n";
+	str += "20261222 v1.06\n";
+	str += "1.更新內容請見 README.md 的 Release note\n";
+	str += "2.收錄 " + SERIES_LIST.length + " 個分類\n   (每個タイトル一個資料檔，選擇時才載入)\n";
 	str += "3.加卡規則：デッキ50枚・同名4枚まで・クライマックス8枚まで\n";
 	str += "4.パラレル (SR/SP/SSP/RRR/TDP…) 可在預覽大圖切換卡圖\n";
 	str += "5.日文／繁體中文切換 (中文效果翻譯：貓罐子 BottleNeko)\n";
