@@ -83,7 +83,11 @@ const fileOf = (t) => {
 
 fs.mkdirSync(path.join(ROOT, 'data'), { recursive: true });
 const today = new Date().toISOString().slice(0, 10);
-const series = [];
+const series = [], seriesExp = [];
+// タイトル排序: 新的在前 (maxExp 大→小)，「その他（PR）」固定最後
+function sortedSeries() {
+	return series.map((x, i) => [x, seriesExp[i], i]).sort((a, b) => ((a[0][0].startsWith('その他') ? 1 : 0) - (b[0][0].startsWith('その他') ? 1 : 0)) || (b[1] - a[1]) || (a[2] - b[2])).map((x) => x[0]);
+}
 const usedExp = new Set();
 let totalBase = 0, totalPar = 0, totalZh = 0, totalText = 0;
 
@@ -113,7 +117,9 @@ for (const t of TITLES) {
 
 	const file = fileOf(t);
 	const codes = t.codes.filter((code) => cards.some((c) => c.title_number == code));
+	const maxExp = Math.max(0, ...cards.map((c) => +c.expansion || 0));	// 発売順の代理: 收錄商品 id 最大者 (官網 expansion id 依登錄時間遞增)
 	series.push([t.name, codes, file, all.length]);
+	seriesExp.push(maxExp);
 
 	const nPar = cards.length - all.length;
 	const nZh = all.filter((c) => zhOf(c).e).length, nText = all.filter((c) => dash(c.text)).length;
@@ -164,7 +170,7 @@ const EXPANSIONS = ${JSON.stringify(Object.fromEntries(Object.entries(EXPANSIONS
 
 // タイトル一覽: [名稱, [作品番號...], 資料檔 (data/<file>.js), 卡片數]
 const SERIES = [
-${series.map((s) => '\t' + JSON.stringify(s)).join(',\n')}
+${sortedSeries().map((s) => '\t' + JSON.stringify(s)).join(',\n')}
 ];
 
 // 已載入的卡片 (data/*.js 透過 wsAddData 加入)

@@ -59,6 +59,9 @@ Author: ZZZ
   3. `node tools/build_card_info.js ws_cards.json ws_zh.json` → 重新產生 `js/card_info.js` 與 `data/t_*.js`
 
 ## Release note
+20261222 v1.07
+1. タイトル (作品) 選單改依發售順序排列，越新越上面 (依收錄商品的官網登錄順序)，「その他（PR）」固定在最後
+
 20261222 v1.06
 1. 新增分類「その他（PR）」99 張：官網タイトル選單沒有的 PR (番號 WS、VG、NSO、AG、BF、CJ、WNM)
 2. 補上 BDY/W135-P07 仲町あられ (官網番號登記錯誤而查不到)，BanG Dream! 與 VIRTUAL GIRL 都有
