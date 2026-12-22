@@ -351,9 +351,10 @@ function renderActive(){
 	el('activeChips').innerHTML = html;
 	var b = el('filterBadge'); b.hidden = !n; b.textContent = n;
 }
+function banCls(c){ var b = banOf(c); if(!b.length) return ''; return b.some(function(x){ return x.rule.type == 'ban'; }) ? ' banned' : ' banned2'; }
 function cardTile(x, i){
 	var c = x.c, dn = deckCopies(c), nm = lang() == 'TW' && c[TW_NAME] ? c[TW_NAME] : c[NAME];
-	return '<button class="card" data-idx="' + i + '"><div class="imgwrap"><img loading="lazy" decoding="async" src="' + esc(cardImg(c)) + '" alt="">' + (dn ? '<span class="inDeck">×' + dn + '</span>' : '') + '</div>' +
+	return '<button class="card" data-idx="' + i + '"><div class="imgwrap' + banCls(c) + '"><img loading="lazy" decoding="async" src="' + esc(cardImg(c)) + '" alt="">' + (dn ? '<span class="inDeck">×' + dn + '</span>' : '') + '</div>' +
 		'<div class="cap"><div class="cid">' + esc(c[ID]) + '</div><div class="cname">' + esc(nm) + '</div></div></button>';
 }
 var RES = [];

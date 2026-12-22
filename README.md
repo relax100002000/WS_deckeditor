@@ -59,6 +59,9 @@ Author: ZZZ
   3. `node tools/build_card_info.js ws_cards.json ws_zh.json` → 重新產生 `js/card_info.js` 與 `data/t_*.js`
 
 ## Release note
+20261222 v1.09
+1.搜尋頁卡片庫：禁止卡加紅色實線框、制限卡加橘色虛線框
+
 20261222 v1.08
 1.手機版：牌組列展開時縮小高度，不再擋住卡片庫
 

@@ -1438,7 +1438,9 @@ function showVersion()
 	str += "Weiß Schwarz Deck Builder\n";
 	str += "(based on WIXOSS_deckeditor by ZZZ)\n";
 	str += "\n";
-	str += "20261222 v1.08\n";
+	str += "20261222 v1.09\n";
+	str += "1.搜尋頁卡片庫：禁止卡加紅色實線框、制限卡加橘色虛線框\n";
+	str += "\n20261222 v1.08\n";
 	str += "1.手機版牌組列展開時縮小高度\n";
 	str += "\n20261222 v1.07\n";
 	str += "1.タイトル選單改依發售順序 (新→舊)\n";
