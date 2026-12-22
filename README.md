@@ -59,6 +59,9 @@ Author: ZZZ
   3. `node tools/build_card_info.js ws_cards.json ws_zh.json` → 重新產生 `js/card_info.js` 與 `data/t_*.js`
 
 ## Release note
+20261222 v1.10
+1.search/ 卡片搜尋頁：商品篩選名稱前加上彈數編號(如 W138)
+
 20261222 v1.09
 1.搜尋頁卡片庫：禁止卡加紅色實線框、制限卡加橘色虛線框
 

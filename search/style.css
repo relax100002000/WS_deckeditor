@@ -162,3 +162,4 @@ body.dockOpen{padding-bottom:72vh}
 /* 禁限卡：禁止=紅實線框、制限=橘虛線框 */
 .card .imgwrap.banned{outline:2px solid #e53935;outline-offset:-2px}
 .card .imgwrap.banned2{outline:2px dashed #fb8c00;outline-offset:-2px}
+.pcode{display:inline-block;font-size:11px;font-weight:700;color:#6a2fd6;background:rgba(106,47,214,.12);border-radius:4px;padding:0 4px;margin-right:2px}

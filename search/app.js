@@ -106,6 +106,17 @@ function featureSort(a, b){ return a < b ? -1 : a > b ? 1 : 0; }
 function typesSel(){ return state.sel.kind; }
 function typeAllows(list){ var s = typesSel(); return !s.length || s.some(function(t){ return list.indexOf(t) != -1; }); }
 
+var PROD_CODE = {}, PROD_CODE_N = -1;
+function prodCode(v){
+	if(PROD_CODE_N != cardData.length){
+		PROD_CODE_N = cardData.length; var cnt = {};
+		cardData.forEach(function(c){ var p = String(c[PRODUCT]), m = c[ID].match(/\/([^\/-]+)-/); if(!m) return; (cnt[p] = cnt[p] || {})[m[1]] = ((cnt[p] || {})[m[1]] || 0) + 1; });
+		PROD_CODE = {};
+		for(var p in cnt){ var best = '', n = 0; for(var k in cnt[p]) if(cnt[p][k] > n){ n = cnt[p][k]; best = k; } PROD_CODE[p] = best; }
+	}
+	return PROD_CODE[v] || '';
+}
+function prodLabel(v){ var c = prodCode(v), n = (typeof EXPANSIONS !== 'undefined' && EXPANSIONS[v]) || v; return (c ? '<span class="pcode">' + esc(c) + '</span> ' : '') + esc(n); }
 var FACETS = [
 	{key:'kind', label:'カード種類', values: KINDS},
 	{key:'color', label:'色', colorMode:true, values:function(){ return ordered(COLOR_ORDER, allValues('color')); }},
@@ -125,7 +136,7 @@ var FACETS = [
 	}, scroll:true, show:function(){ return fvals(facet('work')).length > 1; }, labelOf:function(v){ return esc(titleLabel(v)); }},
 	{key:'product', label:'商品', values:function(){
 		return allValues('product').sort(function(a, b){ return +b - +a; });
-	}, scroll:true, labelOf:function(v){ return esc((typeof EXPANSIONS !== 'undefined' && EXPANSIONS[v]) || v); }}
+	}, scroll:true, labelOf:prodLabel}
 ];
 var MODE_HINT = {any:'任一：具有任一個所選項目即可。', all:'全部：所選項目都要有，可以多出其他項目。', exact:'完全一致：剛好就是所選項目，不能多也不能少。'};
 function facet(key){ return FACETS.filter(function(f){ return f.key == key; })[0]; }
