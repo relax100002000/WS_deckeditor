@@ -59,6 +59,9 @@ Author: ZZZ
   3. `node tools/build_card_info.js ws_cards.json ws_zh.json` → 重新產生 `js/card_info.js` 與 `data/t_*.js`
 
 ## Release note
+20261223 v1.11
+1.search/ 卡片搜尋頁：卡片詳細頁可左右滑切換上一張／下一張(往左滑＝下一張、往右滑＝上一張；短距離、上下或斜向滑動不會切換)
+
 20261222 v1.10
 1.search/ 卡片搜尋頁：商品篩選名稱前加上彈數編號(如 W138)
 
