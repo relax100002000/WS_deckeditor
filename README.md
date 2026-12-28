@@ -59,6 +59,9 @@ Author: ZZZ
   3. `node tools/build_card_info.js ws_cards.json ws_zh.json` → 重新產生 `js/card_info.js` 與 `data/t_*.js`
 
 ## Release note
+20261228 v1.14
+1.search/：黑暗模式下卡片資料表內的按鈕（如「列出專用卡」「關聯卡」）看不到字，改為淺色底深色字
+
 20261228 v1.13
 1.主組牌器的卡片庫與牌組加上禁限卡外框（禁止＝紅色實線、制限＝橘色虛線）；search/ 外框樣式統一
 
