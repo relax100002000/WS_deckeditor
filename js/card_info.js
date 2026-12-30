@@ -1,6 +1,6 @@
 /*
 	Weiß Schwarz card data (index)
-	source: https://ws-tcg.com/cardlist/ (公式カードリスト)  fetched: 2026-12-22
+	source: https://ws-tcg.com/cardlist/ (公式カードリスト)  fetched: 2026-12-30
 	各タイトルの卡片在 data/<file>.js (選到該タイトル時才載入)
 	regenerate: tools/fetch_ws_console.js → node tools/build_card_info.js ws_cards.json ws_zh.json
 */
@@ -599,11 +599,13 @@ const EXPANSIONS = {
 	"571": "BanG Dream! [夢限大みゅーたいぷ]",
 	"572": "Persona 30th Anniversary",
 	"573": "[TD]魔法少女ノ魔女裁判",
-	"574": "超かぐや姫！"
+	"574": "超かぐや姫！",
+	"575": "アズールレーン Vol.3"
 };
 
 // タイトル一覽: [名稱, [作品番號...], 資料檔 (data/<file>.js), 卡片數]
 const SERIES = [
+	["アズールレーン",["AZL"],"t_AZL",483],
 	["超かぐや姫！",["CPK"],"t_CPK",72],
 	["魔法少女ノ魔女裁判",["MJS"],"t_MJS",20],
 	["ペルソナ",["P3","P4","PQ","P5","PRS"],"t_P3",851],
@@ -664,7 +666,6 @@ const SERIES = [
 	["ガールズバンドクライ",["GCR"],"t_GCR",100],
 	["FAIRY TAIL",["FT"],"t_FT",284],
 	["ラブライブ！蓮ノ空女学院スクールアイドルクラブ",["LHS"],"t_LHS",122],
-	["アズールレーン",["AZL"],"t_AZL",357],
 	["リコリス・リコイル",["LRC"],"t_LRC",186],
 	["ゆるキャン△",["YRC"],"t_YRC",122],
 	["富士見ファンタジア文庫",["F35","Fab","Fcr","Fdd","Fdl","Fdy","Ffp","Fgc","Fgi","Fgm","Fhc","Fii","Fil","Fjk","Fkd","Fkk","Fkm","Fkn","Fks","Fkz","Fma","Fmr","Foo","Fos","Foy","Fra","Fsa","Fsh","Fsi","Fsl","Fsp","Fsr","Ftr","Ftt","Fvd"],"t_F35",316],

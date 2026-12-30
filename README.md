@@ -45,8 +45,8 @@ Author: ZZZ
   - 更新：在官網デッキ構築ルール頁的 Console 執行 `tools/fetch_ban_console.js` → 下載的 `ban_list.js` 覆蓋 `js/ban_list.js`
 
 ## 資料
-- 卡片資料・卡圖：[ヴァイスシュヴァルツ 公式カードリスト](https://ws-tcg.com/cardlist/)（2026-12-18／12-22 取得）
-  - 基本卡 43,161 張 (不重複)；共用作品番號的卡 (例：Key 與 Summer Pockets 的 Ksm、電撃文庫與青ブタ的 Gby) 兩邊的資料檔都有，載入時自動去重
+- 卡片資料・卡圖：[ヴァイスシュヴァルツ 公式カードリスト](https://ws-tcg.com/cardlist/)（2026-12-18／12-22 取得，アズールレーン 12-30 更新）
+  - 基本卡 43,287 張 (不重複)；共用作品番號的卡 (例：Key 與 Summer Pockets 的 Ksm、電撃文庫與青ブタ的 Gby) 兩邊的資料檔都有，載入時自動去重
   - `js/card_info.js`：欄位定義、商品名 (EXPANSIONS)、タイトル一覽 (SERIES)
   - `data/t_*.js`：各タイトルの基本卡與パラレル (BanG Dream! 最大，約 1.5 MB)
   - パラレル依「カード名＋テキスト」對回基本卡；存檔寫パラレル卡號本身 (例: `GA01/S131-102SP`)
@@ -59,6 +59,9 @@ Author: ZZZ
   3. `node tools/build_card_info.js ws_cards.json ws_zh.json` → 重新產生 `js/card_info.js` 與 `data/t_*.js`
 
 ## Release note
+20261230 v1.15
+1.新增「アズールレーン Vol.3」(AZL/S139，2026/12/25 發售)：基本卡126張、異圖217張，含中文翻譯
+
 20261228 v1.14
 1.search/：黑暗模式下卡片資料表內的按鈕（如「列出專用卡」「關聯卡」）看不到字，改為淺色底深色字
 
