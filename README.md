@@ -51,7 +51,7 @@ Author: ZZZ
   - `data/t_*.js`：各タイトルの基本卡與パラレル (BanG Dream! 最大，約 1.5 MB)
   - パラレル依「カード名＋テキスト」對回基本卡；存檔寫パラレル卡號本身 (例: `GA01/S131-102SP`)
   - 作品名 (`js/ws_common.js` 的 `TITLE_NAMES`，組牌器與效果簡述共用)：角川スニーカー文庫依卡圖下方的作品名標示；GA文庫卡圖只有著作權標示，依作者對照；電撃文庫／富士見ファンタジア文庫依角色與特徴對照
-- 中文效果翻譯：[貓罐子 BottleNeko](https://bottleneko.app/)（譯者 くろう-KUROU-）；貓罐子尚未翻譯的卡顯示日文 (BanG Dream!、シンデレラガールズ的舊彈較多)；GA文庫／角川的幾張 PR 由 `tools/zh_manual.json` 補充
+- 中文效果翻譯：[貓罐子 BottleNeko](https://bottleneko.app/)（譯者 くろう-KUROU-）；貓罐子尚未翻譯的卡顯示日文 (BanG Dream!、シンデレラガールズ的舊彈較多)；GA文庫／角川的幾張 PR 由 `tools/zh_manual.json` 補充；與官方日文不符的翻譯也在此檔校正
 - 卡圖、アイコン直接外連官網圖片
 - 更新／新增作品：
   1. 在官網カードリスト頁的 Console 執行 `tools/fetch_ws_console.js` (修改其中的 `TITLES`) → 下載 `ws_cards.json`
@@ -59,6 +59,11 @@ Author: ZZZ
   3. `node tools/build_card_info.js ws_cards.json ws_zh.json` → 重新產生 `js/card_info.js` 與 `data/t_*.js`
 
 ## Release note
+20261230 v1.16
+1.中文效果翻譯校正：全部有中文翻譯的卡 (約 22,457 張) 以程式逐句與官方日文比對，修正約 1,000 張 (數值、張數、特徵條件、放置區域、時機等與日文不符)
+2.「VS」(VS/W50) 的中文欄位原為無效資料 (只有數字)：93 張補上中文，29 張改顯示日文
+3.修正內容記在 `tools/zh_manual.json`，重新抓取貓罐子資料時不會被蓋回去
+
 20261230 v1.15
 1.新增「アズールレーン Vol.3」(AZL/S139，2026/12/25 發售)：基本卡126張、異圖217張，含中文翻譯
 
