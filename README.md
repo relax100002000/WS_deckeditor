@@ -59,6 +59,9 @@ Author: ZZZ
   3. `node tools/build_card_info.js ws_cards.json ws_zh.json` → 重新產生 `js/card_info.js` 與 `data/t_*.js`
 
 ## Release note
+20261231 v1.19
+1.search/：卡片詳細「使用制限」列的制限說明原本是紅字疊在紅底上看不到，改為白字
+
 20261231 v1.18
 1.search/：牌組面板新增「刪除」按鈕，可刪除已儲存的牌組（與 deckeditor 主頁共用）
 

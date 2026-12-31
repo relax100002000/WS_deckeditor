@@ -551,11 +551,11 @@ function banInfoHtml(c){
 	var list = banOf(c);
 	if(!list.length) return '';
 	return list.map(function(x){
-		var r = x.rule, s = '<b style="color:#c62828">' + esc(ruleLabel(r)) + '</b>';
+		var r = x.rule, s = '<b>' + esc(ruleLabel(r)) + '</b>';   // 這一列是紅底白字，文字不另外上色
 		if(r.type == 'choose') s += '<br><span style="font-size:12px">対象：' + r.cards.map(function(e){ return esc(e.name); }).join(' / ') + '</span>';
-		if(r.note) s += '<br><span style="font-size:12px;color:#888">' + r.note.split('\n').map(esc).join('<br>') + '</span>';
+		if(r.note) s += '<br><span style="font-size:12px;opacity:.85">' + r.note.split('\n').map(esc).join('<br>') + '</span>';
 		return s;
-	}).join('<hr style="border:none;border-top:1px dashed #ccc;margin:4px 0">');
+	}).join('<hr style="border:none;border-top:1px dashed rgba(255,255,255,.6);margin:4px 0">');
 }
 
 /* ===== 組牌：Weiß Schwarz 設定 ===== */
